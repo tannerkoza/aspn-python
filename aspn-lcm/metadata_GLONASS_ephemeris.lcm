@@ -1,0 +1,86 @@
+
+
+
+package aspn23_lcm;
+
+// GLONASS Ephemeris describing GLONASS satellite locations. Definitions and usage are covered in
+// GLONASS ICD L1,L2 - Edition 5.1 2008, Section 4.4.
+struct metadata_GLONASS_ephemeris {
+
+    // Non ASPN. Do not use. Extra field encoding the struct name to disambiguate LCM type fingerprint hashes.
+    int8_t icd_metadata_GLONASS_ephemeris;
+
+    // Description: Standard ASPN metadata header.
+    // Units: none
+    type_metadataheader info;
+
+    // Description: Time at which the measurement is considered to be valid.
+    // Units: none
+    type_timestamp time_of_validity;
+
+    // Description: GLONASS satellite slot number.
+    // Units: none
+    int32_t slot_number;
+
+    // Description: Frequency channel offset number in range from 0 to 20.
+    // Units: none
+    int32_t freq_o;
+
+    // Description: Calender number of day within 4 year interval starting at Jan 1 of a leap year
+    // Units: days
+    int32_t n_t;
+
+    // Description: Time referenced to the beginning of the frame within the current day.
+    // Units: s
+    double t_k;
+
+    // Description: Index of time interval within current day according to UTC(SU) + 03 hrs.
+    // Units: minutes
+    double t_b;
+
+    // Description: Relative Satellite frequency bias
+    // Units: s/s
+    double gamma_n;
+
+    // Description: Satellite clock bias.
+    // Units: s
+    double tau_n;
+
+    // Description: Satellite X position in PZ-90 coordinate system at time t_b.
+    // Units: km
+    double sv_pos_x;
+
+    // Description: Satellite X velocity in PZ-90 coordinate system at time t_b.
+    // Units: km/s
+    double sv_vel_x;
+
+    // Description: Satellite X acceleration in PZ-90 coordinate system at time t_b.
+    // Units: km/s^2
+    double sv_accel_x;
+
+    // Description: Satellite Y position in PZ-90 coordinate system at time t_b.
+    // Units: km
+    double sv_pos_y;
+
+    // Description: Satellite Y velocity in PZ-90 coordinate system at time t_b.
+    // Units: km/s
+    double sv_vel_y;
+
+    // Description: Satellite Y acceleration in PZ-90 coordinate system at time t_b.
+    // Units: km/s^2
+    double sv_accel_y;
+
+    // Description: Satellite Z position in PZ-90 coordinate system at time t_b.
+    // Units: km
+    double sv_pos_z;
+
+    // Description: Satellite Z velocity in PZ-90 coordinate system at time t_b.
+    // Units: km/s
+    double sv_vel_z;
+
+    // Description: Satellite Z acceleration in PZ-90 coordinate system at time t_b.
+    // Units: km/s^2
+    double sv_accel_z;
+
+
+}

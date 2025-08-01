@@ -1,0 +1,92 @@
+
+
+
+package aspn23_lcm;
+
+// Satellite position, velocity and clock error at a particular time epoch
+struct type_satnav_sv_data {
+
+    // Non ASPN. Do not use. Extra field encoding the struct name to disambiguate LCM type fingerprint hashes.
+    int8_t icd_type_satnav_sv_data;
+
+    // Description: PRN code which identifies satellite (or slot number, in the case of GLONASS) of
+    // this ephemeris.
+    // Units: none
+    int16_t prn;
+
+    // Description: Describes the Satellite System which was used to generate the satellite information
+    // provided in this message.
+    // Units: none
+    type_satnav_satellite_system satellite_system;
+
+    // Provides further clarification of which ephemeris was used to generate the satellite information
+    // provided in this message for systems which have more than one ephemeris representation.
+    int8_t ephemeris_type;
+
+    // To be used when a system only uses one ephemeris representation, so knowing the satellite_system
+    // fully defines what ephemeris is being used.
+    const int8_t EPHEMERIS_TYPE_SET_BY_SYSTEM = 0;
+
+    // Calculated using legacy GPS (LNAV) messages
+    const int8_t EPHEMERIS_TYPE_GPS_LNAV = 1;
+
+    // Calculated using GPS CNAV messages
+    const int8_t EPHEMERIS_TYPE_GPS_CNAV = 2;
+
+    // Calculated using GPS MNAV messages
+    const int8_t EPHEMERIS_TYPE_GPS_MNAV = 3;
+
+    // Description: Receiver time at which the data provided in this message is valid.
+    // Units: none
+    type_satnav_time sv_data_time;
+
+    // Coordinate frame system used to describe satellite position and velocity.
+    int8_t coordinate_frame;
+
+    // International Terrestrial Reference Frame
+    const int8_t COORDINATE_FRAME_ITRF = 0;
+
+    // Earth-centered earth-fixed frame as defined by WGS-84 (nearly identical with ITRF)
+    const int8_t COORDINATE_FRAME_ECEF = 1;
+
+    // Galileo Terrestrial Reference Frame (nearly identical with ITRF)
+    const int8_t COORDINATE_FRAME_GTRF = 2;
+
+    // Parametri Zemli 1990 (PZ-90) reference frame
+    const int8_t COORDINATE_FRAME_PZ90 = 3;
+
+    // Description: Satellite position in frame specified by coordinate_frame at time specified by
+    // sv_data_time_week_number and sv_data_time_seconds_of_week.
+    // Units: m
+    double sv_pos[3];
+
+    // Description: Satellite velocity in frame specified by coordinate_frame at time specified by
+    // sv_data_time_week_number and sv_data_time_seconds_of_week.
+    // Units: m/s
+    double sv_vel[3];
+
+    // Description: Satellite clock bias at the sv_data_time, used to correct the satellite time like
+    // delta_t_sv in equation (1) of ICD-GPS-200L, Section 20.3.3.3.3.1.
+    // Units: sec
+    double sv_clock_bias;
+
+    // Description: Satellite clock drift rate at the sv_data_time. By way of example, for GPS this
+    // would be af1 in equation (2) of ICD-GPS-200L, Section 20.3.3.3.3.1.
+    // Units: sec/sec
+    double sv_clock_drift;
+
+    // Describes how to interpret group delay terms, because they vary by ephemeris type. Descriptions
+    // assume zero-indexing.
+    int8_t group_delay_enum;
+
+    // group_delay_vector[0] is legacy Tgd as defined in ICD-GPS-200L Section 20.3.3.3.3.2. All other
+    // terms not used.
+    const int8_t GROUP_DELAY_ENUM_TGD_LNAV = 0;
+
+    // Description: Group delay terms, with interpretation provided by group_delay_enum. (Need to
+    // verify that four is sufficient for all ephemeris.)
+    // Units: sec
+    float group_delay_vector[4];
+
+
+}

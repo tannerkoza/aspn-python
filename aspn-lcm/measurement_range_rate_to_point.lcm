@@ -1,0 +1,59 @@
+
+
+
+package aspn23_lcm;
+
+// Range rate to a point is the instantaneous rate of change in the distance between the sensor and the
+// point at time_of_validity. Information about the remote point (its position and/or correspondence
+// with previous or future appearances of this same point) may be determined using remote_point.
+struct measurement_range_rate_to_point {
+
+    // Non ASPN. Do not use. Extra field encoding the struct name to disambiguate LCM type fingerprint hashes.
+    int8_t icd_measurement_range_rate_to_point;
+
+    // Description: Standard ASPN measurement header.
+    // Units: none
+    type_header header;
+
+    // Description: Time at which the measurement is considered to be valid.
+    // Units: none
+    type_timestamp time_of_validity;
+
+    // Description: Position and/or correspondence information about the remote point.
+    // Units: various
+    type_remote_point remote_point;
+
+    // Description: Range rate to the remote point.
+    // Units: m/s
+    double obs;
+
+    // Description: Variance of the range rate measurement.
+    // Units: (m/s)^2
+    double variance;
+
+    // Defines an optional error model for other than zero-mean, additive, white Gaussian noise (AWGN).
+    int8_t error_model;
+
+    // No additional error model provided (num_error_model_params = 0).
+    const int8_t ERROR_MODEL_NONE = 0;
+
+    // Description: Number of parameters required for the error model chosen.
+    // Units: none
+    int32_t num_error_model_params;
+
+    // Description: Error model parameters that characterize the optional error model.
+    // Units: various
+    double error_model_params[num_error_model_params];
+
+    // Description: Number of integrity values.
+    // Units: none
+    int16_t num_integrity;
+
+    // Description: Measurement integrity. Includes the integrity method used and an integrity value
+    // (which is to be interpreted based upon the integrity method). The intent of allowing num_integrity >
+    // 1 is to report multiple integrity values based on multiple integrity methods.
+    // Units: none
+    type_integrity integrity[num_integrity];
+
+
+}

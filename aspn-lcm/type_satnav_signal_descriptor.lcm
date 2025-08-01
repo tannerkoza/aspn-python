@@ -1,0 +1,216 @@
+
+
+
+package aspn23_lcm;
+
+// Satellite signal descriptor as defined in RINEX 3.05
+struct type_satnav_signal_descriptor {
+
+    // Non ASPN. Do not use. Extra field encoding the struct name to disambiguate LCM type fingerprint hashes.
+    int8_t icd_type_satnav_signal_descriptor;
+
+    // Three letter RINEX Observation Code of signal as given in Table A23 of RINEX 3.05 specification
+    // (https://files.igs.org/pub/data/format/rinex305.pdf). RINEX Observation Code must be paired with
+    // Satellite system to determine a unique identifier
+    int8_t signal_descriptor;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1C = 0;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1S = 1;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1L = 2;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1X = 3;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1P = 4;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1W = 5;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1N = 6;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2C = 7;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2D = 8;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2S = 9;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2L = 10;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2X = 11;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2P = 12;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2W = 13;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2N = 14;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5I = 15;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5Q = 16;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5X = 17;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L4A = 18;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L4B = 19;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L4X = 20;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6A = 21;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6B = 22;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6X = 23;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L3I = 24;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L3Q = 25;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L3X = 26;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1B = 27;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L7I = 28;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L7Q = 29;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L7X = 30;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L8I = 31;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L8Q = 32;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L8X = 33;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6C = 34;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1Z = 35;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5D = 36;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5P = 37;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5Z = 38;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6S = 39;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6L = 40;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6E = 41;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6Z = 42;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2I = 43;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2Q = 44;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1D = 45;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L7D = 46;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L7P = 47;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L7Z = 48;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L8D = 49;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L8P = 50;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6I = 51;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6Q = 52;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6D = 53;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L6P = 54;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5A = 55;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5B = 56;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L5C = 57;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L9A = 58;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L9B = 59;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L9C = 60;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L9X = 61;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1Y = 62;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L1M = 63;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2Y = 64;
+
+    // See RINEX 3.05 Table A23
+    const int8_t SIGNAL_DESCRIPTOR_L2M = 65;
+
+
+}
